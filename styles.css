@@ -125,14 +125,13 @@ body.booting .stage > :not(.avatarHost):not(.camView) { visibility: hidden; }
 .chatBar input { flex: 1; min-width: 0; padding: 11px 14px; border: 0; border-radius: 12px;
   background: none; color: var(--text); font: inherit; font-size: 16px; outline: none; }
 .chatBar button { padding: 11px 16px; }
-.chatBar button:disabled { opacity: .5; }
+.chatBar button:disabled { opacity: .45; }
 /* 보내기 단추 (노트앱 .ai-send 와 같은 꼴) -- 44px 동그라미에 흰 종이비행기. 그림이 27.5px 인 까닭은
    종이비행기가 제 그림판 안에서 0.8 배로 들어 있어 22px 로 보이게 키운 것이다 (노트앱과 같은 셈).
    칠은 이 앱 강조색이다. */
 .chatBar .sendBtn { flex: none; width: 44px; height: 44px; padding: 0; border-radius: 50%;
   background: var(--accent); display: grid; place-items: center; }
 .chatBar .sendBtn svg { width: 27.5px; height: 27.5px; fill: #fff; }
-.chatBar .sendBtn:disabled { opacity: .35; }
 /* 붙인 사진 미리보기. 말 넣는 칸 왼쪽에 작게 선다. */
 .chatBar .attach { flex: none; width: 40px; height: 40px; padding: 0; border-radius: 8px; overflow: hidden; background: none; }
 .chatBar .attach[hidden] { display: none; }
@@ -289,8 +288,9 @@ body:not(.talking) .chatLog { transition: opacity .6s ease, visibility .6s; }
 .pickList .head { padding: 8px 12px; font-size: 13px; font-weight: 600; color: var(--text); }
 .pickList button { display: block; width: 100%; padding: 10px 12px; border-radius: 8px; background: none;
   color: var(--muted); font-size: 14px; text-align: left; word-break: break-all; }
-/* 고른 모델은 글자색이 아니라 칠한 바로 선다 -- 긴 목록에서 한 줄을 눈으로 찾지 않게. */
-.pickList button.on { background: var(--accent); color: #fff; font-weight: 600; }
+/* 고른 모델은 글자색이 아니라 칠한 바로 선다 -- 긴 목록에서 한 줄을 눈으로 찾지 않게. 칠은 강조색으로 꽉 채우지
+   않고 옅은 한 겹에 굵은 글이다. */
+.pickList button.on { background: rgba(255, 255, 255, .12); color: var(--text); font-weight: 600; }
 .pickList .empty { padding: 8px 12px; margin: 0; font-size: 13px; line-height: 1.5; }
 /* 키 칸. 맞는지 표시를 칸 안 오른쪽에 얹는다. 오른쪽 안쪽 여백 38 = 표시가 끝에서 떨어진
    12 + 표시 18 + 글자가 표시에 안 닿게 두는 8 (노트앱 열쇠 칸과 같은 셈). 표시는 손을 안
